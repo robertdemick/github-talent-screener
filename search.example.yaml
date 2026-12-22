@@ -1,0 +1,35 @@
+# Who to look for. Edit this, save as search.yaml, then run find_candidates.py.
+#
+# Two ways of finding people, used together:
+#   anchor_repos  - people who have actually committed to projects that prove the skill.
+#                   This is the higher-signal source. Change these per role.
+#   user_search   - GitHub profile search, for people the anchor repos miss.
+
+anchor_repos:
+  - vllm-project/vllm
+  - ggml-org/llama.cpp
+  - huggingface/candle
+  - huggingface/text-generation-inference
+  - NVIDIA/TensorRT-LLM
+  - huggingface/tokenizers
+
+# Minimum commits to an anchor repo before someone counts as a contributor.
+min_anchor_commits: 2
+per_anchor_limit: 60
+
+# GitHub profile search syntax: https://docs.github.com/search-github/searching-on-github/searching-users
+user_search:
+  - 'language:rust location:"San Francisco" followers:>20'
+  - 'language:rust location:"Bay Area" followers:>20'
+  - 'language:cuda followers:>15'
+per_query_limit: 40
+
+# How many profiles to enrich and screen.
+max_candidates: 100
+
+# Drop profiles below this follower count. 0 keeps everyone.
+min_followers: 3
+
+# Usernames to leave out (people you already know, your own account, bots).
+exclude_usernames:
+  - dependabot

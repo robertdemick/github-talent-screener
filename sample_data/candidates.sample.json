@@ -1,0 +1,242 @@
+[
+  {
+    "username": "example-kv-dev",
+    "name": "Sample Candidate A",
+    "company": "@fictional-inference-co",
+    "location": "San Francisco, CA",
+    "bio": "Systems engineer. Rust, CUDA, and making transformers go fast. Previously distributed storage.",
+    "blog": "https://example.invalid/a",
+    "followers": 820,
+    "following": 94,
+    "public_repos": 41,
+    "account_created": "2015-03-11",
+    "profile_url": "https://github.com/example-kv-dev",
+    "repos": [
+      {
+        "name": "paged-kv",
+        "description": "Paged KV cache allocator for LLM serving, written in Rust. Cuts memory fragmentation on long-context workloads.",
+        "language": "Rust",
+        "stars": 2140,
+        "forks": 180,
+        "topics": ["llm", "inference", "kv-cache", "rust", "cuda"],
+        "pushed_at": "2026-12-09",
+        "url": "https://github.com/example-kv-dev/paged-kv"
+      },
+      {
+        "name": "int4-kernels",
+        "description": "Hand-written INT4 dequantization kernels for Ampere and Hopper.",
+        "language": "Cuda",
+        "stars": 630,
+        "forks": 51,
+        "topics": ["cuda", "quantization", "gpu-kernels"],
+        "pushed_at": "2026-11-21",
+        "url": "https://github.com/example-kv-dev/int4-kernels"
+      },
+      {
+        "name": "serve-bench",
+        "description": "Continuous batching throughput benchmarks across serving frameworks.",
+        "language": "Python",
+        "stars": 310,
+        "forks": 44,
+        "topics": ["benchmark", "batching", "serving"],
+        "pushed_at": "2026-10-02",
+        "url": "https://github.com/example-kv-dev/serve-bench"
+      }
+    ],
+    "languages": {"Rust": 1840000, "Cuda": 760000, "Python": 320000, "C++": 150000},
+    "latest_push": "2026-12-09",
+    "top_repo_readme": "# paged-kv\n\nA paged key-value cache allocator for large language model serving.\n\nDesigned for production inference servers that handle long contexts under high concurrency. Reduces memory fragmentation by allocating KV blocks in fixed-size pages rather than contiguous per-sequence buffers.\n\n## Why\n\nNaive KV allocation reserves max_seq_len per request. At 128k context and 64 concurrent requests this wastes most of the GPU. Paged allocation gets utilisation above 90 percent in our benchmarks.\n\n## Status\n\nRunning in production at a mid-size inference provider since mid-2026.",
+    "anchor_contributions": {"vllm-project/vllm": 47, "huggingface/candle": 8},
+    "total_stars": 3080
+  },
+  {
+    "username": "example-rust-infra",
+    "name": "Sample Candidate B",
+    "company": null,
+    "location": "Oakland, CA",
+    "bio": "Backend and infrastructure. Rust, gRPC, Kubernetes.",
+    "blog": "",
+    "followers": 190,
+    "following": 60,
+    "public_repos": 28,
+    "account_created": "2017-06-02",
+    "profile_url": "https://github.com/example-rust-infra",
+    "repos": [
+      {
+        "name": "tower-ratelimit",
+        "description": "Production rate limiting middleware for Tower and Axum services. Low allocation, sub-microsecond overhead.",
+        "language": "Rust",
+        "stars": 740,
+        "forks": 62,
+        "topics": ["rust", "tower", "middleware", "low-latency"],
+        "pushed_at": "2026-12-01",
+        "url": "https://github.com/example-rust-infra/tower-ratelimit"
+      },
+      {
+        "name": "grpc-proxy",
+        "description": "A gRPC reverse proxy with connection pooling, used in production for API routing.",
+        "language": "Rust",
+        "stars": 265,
+        "forks": 30,
+        "topics": ["grpc", "proxy", "rust", "api"],
+        "pushed_at": "2026-09-14",
+        "url": "https://github.com/example-rust-infra/grpc-proxy"
+      }
+    ],
+    "languages": {"Rust": 1450000, "Go": 210000, "Python": 95000},
+    "latest_push": "2026-12-01",
+    "top_repo_readme": "# tower-ratelimit\n\nRate limiting middleware for Tower-based Rust services.\n\nBuilt for services that handle tens of thousands of requests per second, where the limiter itself must not become the bottleneck. Uses a sharded token bucket with atomic counters, no locks on the hot path.\n\nUsed in production at two companies handling public API traffic.",
+    "anchor_contributions": {},
+    "total_stars": 1005
+  },
+  {
+    "username": "example-triton-researcher",
+    "name": "Sample Candidate C",
+    "company": "@fictional-university-lab",
+    "location": "Seattle, WA",
+    "bio": "PhD student. Efficient inference, sparsity, and Triton kernels.",
+    "blog": "https://example.invalid/c",
+    "followers": 410,
+    "following": 120,
+    "public_repos": 19,
+    "account_created": "2019-01-20",
+    "profile_url": "https://github.com/example-triton-researcher",
+    "repos": [
+      {
+        "name": "sparse-attn-triton",
+        "description": "Block-sparse attention kernels in Triton, with benchmarks against FlashAttention.",
+        "language": "Python",
+        "stars": 980,
+        "forks": 98,
+        "topics": ["triton", "attention", "gpu-kernels", "sparsity"],
+        "pushed_at": "2026-11-30",
+        "url": "https://github.com/example-triton-researcher/sparse-attn-triton"
+      },
+      {
+        "name": "quant-eval",
+        "description": "Evaluation harness measuring accuracy loss across quantization schemes.",
+        "language": "Python",
+        "stars": 220,
+        "forks": 35,
+        "topics": ["quantization", "evaluation"],
+        "pushed_at": "2026-08-18",
+        "url": "https://github.com/example-triton-researcher/quant-eval"
+      }
+    ],
+    "languages": {"Python": 890000, "Cuda": 180000, "C++": 40000},
+    "latest_push": "2026-11-30",
+    "top_repo_readme": "# sparse-attn-triton\n\nBlock-sparse attention kernels written in Triton.\n\nImplements several sparsity patterns and compares wall-clock latency and accuracy against dense FlashAttention baselines. Accompanies a paper under review.\n\nResearch code. Not hardened for production use.",
+    "anchor_contributions": {"vllm-project/vllm": 4},
+    "total_stars": 1200
+  },
+  {
+    "username": "example-cpp-games",
+    "name": "Sample Candidate D",
+    "company": "@fictional-game-studio",
+    "location": "Austin, TX",
+    "bio": "Engine programmer. C++, rendering, and performance.",
+    "blog": "",
+    "followers": 340,
+    "following": 41,
+    "public_repos": 52,
+    "account_created": "2013-09-05",
+    "profile_url": "https://github.com/example-cpp-games",
+    "repos": [
+      {
+        "name": "frame-profiler",
+        "description": "A low-overhead frame profiler for real-time C++ applications. Sub-millisecond instrumentation.",
+        "language": "C++",
+        "stars": 1420,
+        "forks": 140,
+        "topics": ["cpp", "profiling", "performance", "real-time"],
+        "pushed_at": "2026-12-05",
+        "url": "https://github.com/example-cpp-games/frame-profiler"
+      },
+      {
+        "name": "vulkan-sandbox",
+        "description": "Vulkan renderer experiments and GPU memory management notes.",
+        "language": "C++",
+        "stars": 380,
+        "forks": 46,
+        "topics": ["vulkan", "gpu", "rendering"],
+        "pushed_at": "2026-07-22",
+        "url": "https://github.com/example-cpp-games/vulkan-sandbox"
+      }
+    ],
+    "languages": {"C++": 2100000, "C": 310000, "GLSL": 90000},
+    "latest_push": "2026-12-05",
+    "top_repo_readme": "# frame-profiler\n\nA low-overhead instrumentation profiler for real-time C++ applications.\n\nDesigned for 60fps and 120fps targets where a profiler that costs more than a few microseconds per frame is useless. Lock-free ring buffer per thread, with a viewer that reads the buffer without stalling the application.\n\nShipped in two commercial titles.",
+    "anchor_contributions": {},
+    "total_stars": 1800
+  },
+  {
+    "username": "example-ml-generalist",
+    "name": "Sample Candidate E",
+    "company": null,
+    "location": null,
+    "bio": "ML engineer. Mostly PyTorch and data pipelines.",
+    "blog": "",
+    "followers": 48,
+    "following": 210,
+    "public_repos": 14,
+    "account_created": "2021-11-08",
+    "profile_url": "https://github.com/example-ml-generalist",
+    "repos": [
+      {
+        "name": "train-utils",
+        "description": "Helper scripts for distributed PyTorch training runs.",
+        "language": "Python",
+        "stars": 36,
+        "forks": 5,
+        "topics": ["pytorch", "training"],
+        "pushed_at": "2026-05-19",
+        "url": "https://github.com/example-ml-generalist/train-utils"
+      },
+      {
+        "name": "dataset-cleaner",
+        "description": "Dedup and filtering for text corpora.",
+        "language": "Python",
+        "stars": 12,
+        "forks": 2,
+        "topics": ["data"],
+        "pushed_at": "2025-12-03",
+        "url": "https://github.com/example-ml-generalist/dataset-cleaner"
+      }
+    ],
+    "languages": {"Python": 180000, "Shell": 12000},
+    "latest_push": "2026-05-19",
+    "top_repo_readme": "# train-utils\n\nScripts I use for launching distributed training jobs. Mostly wrappers around torchrun with some logging.",
+    "anchor_contributions": {},
+    "total_stars": 48
+  },
+  {
+    "username": "example-quiet-expert",
+    "name": null,
+    "company": null,
+    "location": "Berkeley, CA",
+    "bio": null,
+    "blog": "",
+    "followers": 72,
+    "following": 8,
+    "public_repos": 6,
+    "account_created": "2014-02-17",
+    "profile_url": "https://github.com/example-quiet-expert",
+    "repos": [
+      {
+        "name": "ggml-experiments",
+        "description": null,
+        "language": "C",
+        "stars": 54,
+        "forks": 7,
+        "topics": [],
+        "pushed_at": "2026-11-12",
+        "url": "https://github.com/example-quiet-expert/ggml-experiments"
+      }
+    ],
+    "languages": {"C": 240000, "C++": 88000},
+    "latest_push": "2026-11-12",
+    "top_repo_readme": "",
+    "anchor_contributions": {"ggml-org/llama.cpp": 112, "NVIDIA/TensorRT-LLM": 6},
+    "total_stars": 54
+  }
+]

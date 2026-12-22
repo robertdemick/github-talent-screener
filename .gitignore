@@ -1,0 +1,17 @@
+# Never commit keys
+.env
+
+# Never commit real candidate data
+outputs/*
+!outputs/.gitkeep
+*.candidates.json
+
+# Your own search config may name specific people
+search.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
